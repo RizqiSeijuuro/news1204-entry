@@ -95,7 +95,9 @@ CHAR_ADVANCE = 6  # 5px glyph + 1px gap, in font-pixel units
 
 def text_width(text, scale):
     """Pixel width if `text` were rendered at `scale`. Matches the
-    max-chars-per-line formula: width / (CHAR_ADVANCE * scale)."""
+    max-chars-per-line formula: width / (CHAR_ADVANCE * scale).
+    Slightly overestimates the true rendered width (no trailing gap
+    after the last glyph), which keeps the fit check conservative."""
     return len(text) * CHAR_ADVANCE * scale
 
 
